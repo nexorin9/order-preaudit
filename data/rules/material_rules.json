@@ -1,0 +1,72 @@
+{
+  "name": "医用材料使用限制规则集",
+  "version": "1.0.0",
+  "description": "医保医用材料使用审核规则，检查高值医用材料的开立是否符合医保限定条件",
+  "rules": [
+    {
+      "rule_id": "MATERIAL_001",
+      "type": "medical_material_limit",
+      "name": "冠脉支架使用数量限制",
+      "condition": {
+        "material": "冠脉支架",
+        "max_quantity_per_patient": 3,
+        "requires_approval_above": 2,
+        "description": "冠脉支架每次手术最多使用3个，超过2个需医务处审批"
+      },
+      "violation_msg": "【高值材料超量违规】冠脉支架使用数量{quantity}个，超过医保限定数量3个。",
+      "suggestion": "方案一：重新评估手术方案，尽量减少支架数量；方案二：如确实需要更多支架，提供科室主任和医务处审批文件。",
+      "severity": "critical",
+      "enabled": true,
+      "metadata": {
+        "category": "高值材料",
+        "last_updated": "2026-03-25",
+        "source": "国家医保目录"
+      }
+    },
+    {
+      "rule_id": "MATERIAL_002",
+      "type": "medical_material_limit",
+      "name": "人工关节使用寿命要求",
+      "condition": {
+        "material": "人工关节",
+        "min_age_requirement": 60,
+        "requires_diagnosis": ["股骨头坏死", "膝关节骨关节炎", "髋关节骨折"],
+        "description": "人工关节置换术需患者年龄≥60岁，或符合特定诊断条件"
+      },
+      "violation_msg": "【人工关节使用条件不符】患者{patient_id}年龄{age}岁，开立人工关节不符合医保限定使用条件。",
+      "suggestion": "方案一：核实患者年龄和诊断是否符合医保限定条件；方案二：如确需手术，提供年龄豁免或诊断证明。",
+      "severity": "warning",
+      "enabled": true,
+      "metadata": {
+        "category": "高值材料",
+        "last_updated": "2026-03-25",
+        "source": "国家医保目录"
+      }
+    },
+    {
+      "rule_id": "MATERIAL_003",
+      "type": "medical_material_limit",
+      "name": "止血材料使用范围限制",
+      "condition": {
+        "material_category": "止血材料",
+        "max_cost_per_surgery_yuan": 2000,
+        "requires_approval_above": 1000,
+        "description": "止血材料每次手术费用不超过2000元，超限需审批"
+      },
+      "violation_msg": "【止血材料超限违规】止血材料费用{actual_cost}元，超过医保限定2000元。",
+      "suggestion": "方案一：优化止血方案，优先使用常规止血方法；方案二：如确需使用高价止血材料，提供科室审批。",
+      "severity": "warning",
+      "enabled": true,
+      "metadata": {
+        "category": "止血材料",
+        "last_updated": "2026-03-25",
+        "source": "国家医保目录"
+      }
+    }
+  ],
+  "metadata": {
+    "total_rules": 3,
+    "last_updated": "2026-04-13",
+    "maintained_by": "医务处"
+  }
+}

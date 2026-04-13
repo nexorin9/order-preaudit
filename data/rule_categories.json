@@ -1,0 +1,140 @@
+{
+  "categories": [
+    {
+      "id": "drug_interaction",
+      "name": "抗生素联用限制",
+      "description": "检查存在相互作用的抗生素是否可以同时使用",
+      "rule_count": 5,
+      "severity_distribution": {
+        "critical": 4,
+        "warning": 1,
+        "info": 0
+      },
+      "file": "drug_interaction_rules.json"
+    },
+    {
+      "id": "test_mutual_exclusion",
+      "name": "检验项目互斥限制",
+      "description": "检查同时开立功能重叠或互斥的检验项目",
+      "rule_count": 5,
+      "severity_distribution": {
+        "critical": 0,
+        "warning": 0,
+        "info": 5
+      },
+      "file": "test_mutual_exclusion_rules.json"
+    },
+    {
+      "id": "indication_check",
+      "name": "适应症检查",
+      "description": "检查药品/检验项目的临床适应症是否符合医保报销条件",
+      "rule_count": 4,
+      "severity_distribution": {
+        "critical": 1,
+        "warning": 3,
+        "info": 0
+      },
+      "file": "indication_rules.json"
+    },
+    {
+      "id": "dosage_limit",
+      "name": "剂量限制",
+      "description": "检查药品单次剂量、日剂量、疗程总剂量是否超出医保限定",
+      "rule_count": 5,
+      "severity_distribution": {
+        "critical": 1,
+        "warning": 4,
+        "info": 0
+      },
+      "file": "dosage_rules.json"
+    },
+    {
+      "id": "repeat_refill_limit",
+      "name": "重复开药限制",
+      "description": "限制同一患者短期内重复开立相同药品或同类药品",
+      "rule_count": 3,
+      "severity_distribution": {
+        "critical": 0,
+        "warning": 2,
+        "info": 1
+      },
+      "file": "repeat_refill_rules.json"
+    },
+    {
+      "id": "age_restriction",
+      "name": "年龄用药限制",
+      "description": "检查药品是否用于适宜年龄人群",
+      "rule_count": 3,
+      "severity_distribution": {
+        "critical": 2,
+        "warning": 1,
+        "info": 0
+      },
+      "file": "age_restriction_rules.json"
+    },
+    {
+      "id": "pregnancy_contraindication",
+      "name": "妊娠期用药禁忌",
+      "description": "检查药品是否用于妊娠期适宜人群",
+      "rule_count": 3,
+      "severity_distribution": {
+        "critical": 2,
+        "warning": 1,
+        "info": 0
+      },
+      "file": "pregnancy_rules.json"
+    },
+    {
+      "id": "test_combination_limit",
+      "name": "检验项目组合限制",
+      "description": "限制同时开立功能重叠的检验项目",
+      "rule_count": 3,
+      "severity_distribution": {
+        "critical": 0,
+        "warning": 0,
+        "info": 3
+      },
+      "file": "lab_combo_rules.json"
+    },
+    {
+      "id": "medical_material_limit",
+      "name": "医用材料使用限制",
+      "description": "检查高值医用材料的开立是否符合医保限定条件",
+      "rule_count": 3,
+      "severity_distribution": {
+        "critical": 1,
+        "warning": 2,
+        "info": 0
+      },
+      "file": "material_rules.json"
+    },
+    {
+      "id": "cross_department_limit",
+      "name": "跨科室开药权限",
+      "description": "检查特殊药品是否在对应科室开立",
+      "rule_count": 3,
+      "severity_distribution": {
+        "critical": 1,
+        "warning": 2,
+        "info": 0
+      },
+      "file": "cross_department_rules.json"
+    }
+  ],
+  "summary": {
+    "total_categories": 10,
+    "total_rules": 37,
+    "category_stats": {
+      "drug_interaction": "5条规则，覆盖抗生素联用主要场景",
+      "test_mutual_exclusion": "5条规则，覆盖常见检验互斥场景",
+      "indication_check": "4条规则，覆盖药品和检查适应症",
+      "dosage_limit": "5条规则，覆盖中药注射剂、康复项目、输液等",
+      "repeat_refill_limit": "3条规则，覆盖重复开药和长处方",
+      "age_restriction": "3条规则，覆盖儿童和老年用药",
+      "pregnancy_contraindication": "3条规则，覆盖妊娠期禁用和慎用药",
+      "test_combination_limit": "3条规则，覆盖肝肾功能、血脂等组合检查",
+      "medical_material_limit": "3条规则，覆盖冠脉支架、人工关节等高值材料",
+      "cross_department_limit": "3条规则，覆盖肿瘤科、精神科、麻醉科药品"
+    }
+  }
+}

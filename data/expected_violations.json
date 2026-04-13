@@ -1,0 +1,61 @@
+{
+  "expected_violations": [
+    {
+      "order_id": "ORD100003",
+      "patient_id": "P1003",
+      "violation_rule_id": "DRUG_INTER_001",
+      "violation_type": "drug_interaction",
+      "description": "头孢类+甲硝唑联用风险",
+      "severity": "critical",
+      "estimated_reject_amount": 2625.0
+    },
+    {
+      "order_id": "ORD100008",
+      "patient_id": "P1008",
+      "violation_rule_id": "DRUG_INTER_002",
+      "violation_type": "drug_interaction",
+      "description": "喹诺酮类+氨茶碱联用风险",
+      "severity": "critical",
+      "estimated_reject_amount": 2625.0
+    },
+    {
+      "order_id": "ORD100011",
+      "patient_id": "P1011",
+      "violation_rule_id": "INDIC_001",
+      "violation_type": "indication_check",
+      "description": "前列地尔适应症检查（需补充诊断信息）",
+      "severity": "warning",
+      "estimated_reject_amount": 800.0
+    },
+    {
+      "order_id": "ORD100030",
+      "patient_id": "P1030",
+      "violation_rule_id": "INDIC_002",
+      "violation_type": "indication_check",
+      "description": "银杏叶提取物适应症检查",
+      "severity": "warning",
+      "estimated_reject_amount": 600.0
+    }
+  ],
+  "summary": {
+    "total_orders_tested": 100,
+    "expected_violations_count": 4,
+    "by_severity": {
+      "critical": 2,
+      "warning": 2,
+      "info": 0
+    },
+    "by_type": {
+      "drug_interaction": 2,
+      "indication_check": 2,
+      "dosage_limit": 0,
+      "repeat_refill_limit": 0,
+      "age_restriction": 0,
+      "pregnancy_contraindication": 0,
+      "test_combination_limit": 0,
+      "medical_material_limit": 0,
+      "cross_department_limit": 0
+    }
+  },
+  "notes": "expected_violations.json 为测试参考文件，用于验证审核引擎准确性。实际运行结果可能因规则配置和医嘱数据而异。"
+}

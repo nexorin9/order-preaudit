@@ -1,0 +1,66 @@
+{
+  "name": "重复开药限制规则集",
+  "version": "1.0.0",
+  "description": "医保重复开药审核规则，限制同一患者短期内重复开立相同药品",
+  "rules": [
+    {
+      "rule_id": "REPEAT_001",
+      "type": "repeat_refill_limit",
+      "name": "同一药品7日内重复开立限制",
+      "condition": {
+        "same_drug_interval_days": 7,
+        "enabled_categories": ["抗生素", "降压药", "降糖药", "他汀类"]
+      },
+      "violation_msg": "【重复开药违规】患者{patient_id}在7日内重复开立相同药品{drug}，疑似分解处方或过度开药。",
+      "suggestion": "方案一：核实患者用药情况，如确实需要调整用药方案；方案二：延长处方用量，减少开药次数。",
+      "severity": "warning",
+      "enabled": true,
+      "metadata": {
+        "category": "重复开药",
+        "last_updated": "2026-03-01",
+        "source": "国家医保目录"
+      }
+    },
+    {
+      "rule_id": "REPEAT_002",
+      "type": "repeat_refill_limit",
+      "name": "同类药品叠加使用限制",
+      "condition": {
+        "same_class_interval_days": 30,
+        "enabled_categories": ["质子泵抑制剂", "他汀类", "ACE抑制剂", "钙通道阻滞剂"]
+      },
+      "violation_msg": "【同类药品叠加违规】患者{patient_id}在30日内开立同类药品{drug}，可能存在重复用药。",
+      "suggestion": "方案一：核实患者正在使用的同类药品，避免重复开药；方案二：如需更换药品，先停用原药品再开新药。",
+      "severity": "warning",
+      "enabled": true,
+      "metadata": {
+        "category": "同类药品叠加",
+        "last_updated": "2026-03-01",
+        "source": "国家医保目录"
+      }
+    },
+    {
+      "rule_id": "REPEAT_003",
+      "type": "repeat_refill_limit",
+      "name": "长处方用量上限检查",
+      "condition": {
+        "max_days_per_prescription": 90,
+        "enabled_categories": ["高血压用药", "糖尿病用药", "冠心病用药"]
+      },
+      "violation_msg": "【长处方超量违规】长处方用量不得超过90天，当前处方用量{actual_days}天。",
+      "suggestion": "方案一：将处方拆分为多个周期开立；方案二：提供需长期用药的病历证明材料。",
+      "severity": "info",
+      "enabled": true,
+      "metadata": {
+        "category": "长处方限制",
+        "last_updated": "2026-03-01",
+        "source": "国家医保目录"
+      }
+    }
+  ],
+  "metadata": {
+    "total_rules": 3,
+    "last_updated": "2026-04-13",
+    "maintained_by": "医保办"
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "name": "适应症检查规则集",
+  "version": "1.0.0",
+  "description": "医保适应症审核规则，检查药品/检验项目的临床适应症是否符合医保报销条件",
+  "rules": [
+    {
+      "rule_id": "INDIC_001",
+      "type": "indication_check",
+      "name": "质子泵抑制剂适应症检查",
+      "condition": {
+        "drug": "质子泵抑制剂",
+        "allowed_diagnoses": ["消化性溃疡", "胃食管反流", "应激性溃疡预防", "幽门螺杆菌感染", "卓艾综合征"],
+        "diagnosis_keyword": ["溃疡", "胃炎", "反流", "幽门螺杆菌"],
+        "duration_limit_days": 90
+      },
+      "violation_msg": "【适应症违规】质子泵抑制剂（拉唑类）用于非医保报销适应症，当前诊断为：{diagnosis}。根据医保限定支付条件，需符合上述适应症之一方可报销。",
+      "suggestion": "方案一：完善电子病历诊断信息，补充符合医保报销条件的诊断；方案二：如确需长期使用，请提供用药目的说明及科室主任审批。",
+      "severity": "warning",
+      "enabled": true,
+      "metadata": {
+        "category": "药品适应症",
+        "last_updated": "2026-02-01",
+        "source": "国家医保目录"
+      }
+    },
+    {
+      "rule_id": "INDIC_002",
+      "type": "indication_check",
+      "name": "银杏叶提取物适应症检查",
+      "condition": {
+        "drug": "银杏叶提取物",
+        "allowed_diagnoses": ["脑梗死", "脑供血不足", "冠心病", "耳聋耳鸣", "周围循环障碍"],
+        "diagnosis_keyword": ["脑梗", "脑供血", "冠心病", "耳聋", "循环障碍"],
+        "duration_limit_days": 30
+      },
+      "violation_msg": "【适应症违规】银杏叶提取物（金纳多等）用于非医保报销适应症。当前诊断为：{diagnosis}。限急性缺血性脑血管疾病、冠心病、心绞痛、突发性耳聋、外周循环障碍。",
+      "suggestion": "方案一：核实并修正诊断信息；方案二：如确实为超适应症用药，需患方知情同意并自费承担。",
+      "severity": "warning",
+      "enabled": true,
+      "metadata": {
+        "category": "药品适应症",
+        "last_updated": "2026-02-01",
+        "source": "国家医保目录"
+      }
+    },
+    {
+      "rule_id": "INDIC_003",
+      "type": "indication_check",
+      "name": "营养神经药物适应症检查",
+      "condition": {
+        "drug": "鼠神经生长因子",
+        "allowed_diagnoses": ["周围神经损伤", "面神经炎", "视神经损伤"],
+        "diagnosis_keyword": ["神经损伤", "面瘫", "视神经"],
+        "duration_limit_days": 14
+      },
+      "violation_msg": "【适应症违规】鼠神经生长因子用于非医保报销适应症。当前诊断为：{diagnosis}。该药限周围神经损伤或面神经炎、视神经损伤使用。",
+      "suggestion": "方案一：核实诊断是否符合医保报销条件；方案二：提供科室主任审批的自费用药知情同意书。",
+      "severity": "critical",
+      "enabled": true,
+      "metadata": {
+        "category": "药品适应症",
+        "last_updated": "2026-02-01",
+        "source": "国家医保目录"
+      }
+    },
+    {
+      "rule_id": "INDIC_004",
+      "type": "indication_check",
+      "name": "增强CT适应症检查",
+      "condition": {
+        "test": "增强CT",
+        "required_contrast_indication": true,
+        "allowed_reasons": ["肿瘤性病变鉴别", "血管成像", "实质脏器灌注", "其他平扫无法诊断的情况"],
+        "diagnosis_keyword": ["肿瘤", "血管", "梗死", "占位"]
+      },
+      "violation_msg": "【适应症违规】增强CT需提供明确的检查指征。当前病历中未说明为何平扫CT不能代替增强CT，或缺乏相关诊断支持。",
+      "suggestion": "方案一：在检查申请单中补充说明增强检查的必要性；方案二：如为常规随访，可先用平扫CT。",
+      "severity": "warning",
+      "enabled": true,
+      "metadata": {
+        "category": "检验检查适应症",
+        "last_updated": "2026-02-01",
+        "source": "国家医保目录"
+      }
+    }
+  ],
+  "metadata": {
+    "total_rules": 4,
+    "last_updated": "2026-04-13",
+    "maintained_by": "医务处"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "name": "测试规则集",
+  "version": "1.0.0",
+  "description": "用于测试",
+  "rules": [
+    {
+      "rule_id": "TEST001",
+      "type": "drug_interaction",
+      "name": "更新后的规则名",
+      "condition": {
+        "drugs": [
+          "头孢",
+          "甲硝唑"
+        ]
+      },
+      "violation_msg": "测试违规",
+      "suggestion": "测试建议",
+      "severity": "warning",
+      "enabled": true,
+      "metadata": {}
+    }
+  ],
+  "metadata": {}
+}

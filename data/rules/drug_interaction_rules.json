@@ -1,0 +1,117 @@
+{
+  "name": "抗生素联用限制规则集",
+  "version": "1.0.0",
+  "description": "医保抗生素联用审核规则，限制存在相互作用的抗生素同时使用",
+  "rules": [
+    {
+      "rule_id": "DRUG_INTER_001",
+      "type": "drug_interaction",
+      "name": "头孢类+甲硝唑联用风险",
+      "condition": {
+        "drugs": [
+          "头孢",
+          "甲硝唑"
+        ],
+        "logic": "AND"
+      },
+      "violation_msg": "【抗生素联用违规】头孢类抗生素与甲硝唑联用存在相互作用风险，可能导致双硫仑样反应或中枢神经系统毒性增加。建议优先单用头孢类，或更换为其他抗厌氧菌药物。",
+      "suggestion": "方案一：停用甲硝唑，单用头孢类；方案二：头孢类联合奥硝唑或替硝唑（需监测）；方案三：更换为其他抗菌谱覆盖厌氧菌的抗生素。",
+      "severity": "critical",
+      "enabled": true,
+      "metadata": {
+        "category": "抗生素联用",
+        "last_updated": "2026-01-15",
+        "source": "国家医保目录"
+      }
+    },
+    {
+      "rule_id": "DRUG_INTER_002",
+      "type": "drug_interaction",
+      "name": "喹诺酮类+氨茶碱联用风险",
+      "condition": {
+        "drugs": [
+          "左氧氟沙星",
+          "氨茶碱"
+        ],
+        "logic": "AND"
+      },
+      "violation_msg": "【抗生素联用违规】喹诺酮类抗生素与氨茶碱联用会抑制氨茶碱代谢，导致血药浓度升高，增加中毒风险。",
+      "suggestion": "方案一：停用氨茶碱，改用其他平喘药；方案二：如需联用，氨茶碱剂量需减半，并监测血药浓度。",
+      "severity": "critical",
+      "enabled": true,
+      "metadata": {
+        "category": "抗生素联用",
+        "last_updated": "2026-01-15",
+        "source": "国家医保目录"
+      }
+    },
+    {
+      "rule_id": "DRUG_INTER_003",
+      "type": "drug_interaction",
+      "name": "阿奇霉素+阿斯美联用风险",
+      "condition": {
+        "drugs": [
+          "阿奇霉素",
+          "阿斯美"
+        ],
+        "logic": "AND"
+      },
+      "violation_msg": "【抗生素联用违规】阿奇霉素与大环内酯类复方制剂（阿斯美）联用可能增强抗胆碱能作用，导致不良反应增加。",
+      "suggestion": "方案一：停用阿斯美，单用阿奇霉素；方案二：更换为其他抗菌谱相同的药物。",
+      "severity": "warning",
+      "enabled": true,
+      "metadata": {
+        "category": "抗生素联用",
+        "last_updated": "2026-01-15",
+        "source": "国家医保目录"
+      }
+    },
+    {
+      "rule_id": "DRUG_INTER_004",
+      "type": "drug_interaction",
+      "name": "三代头孢+氨基糖苷类联用风险",
+      "condition": {
+        "drugs": [
+          "头孢曲松",
+          "阿米卡星"
+        ],
+        "logic": "AND"
+      },
+      "violation_msg": "【抗生素联用违规】三代头孢与氨基糖苷类联用可能加重肾毒性，需谨慎使用或避免联用。",
+      "suggestion": "如需联用抗菌，需密切监测肾功能（尿常规、血肌酐），必要时考虑更换为其他无肾毒性风险的组合。",
+      "severity": "critical",
+      "enabled": true,
+      "metadata": {
+        "category": "抗生素联用",
+        "last_updated": "2026-01-15",
+        "source": "国家医保目录"
+      }
+    },
+    {
+      "rule_id": "DRUG_INTER_005",
+      "type": "drug_interaction",
+      "name": "克拉霉素+斯达泊汀联用风险",
+      "condition": {
+        "drugs": [
+          "克拉霉素",
+          "斯达泊汀"
+        ],
+        "logic": "AND"
+      },
+      "violation_msg": "【抗生素联用违规】克拉霉素为CYP3A4强抑制剂，与斯达泊汀（他汀类）联用可能增加横纹肌溶解风险。",
+      "suggestion": "方案一：停用克拉霉素，改用其他抗生素；方案二：停用斯达泊汀，更换为不经CYP3A4代谢的他汀类药物。",
+      "severity": "critical",
+      "enabled": true,
+      "metadata": {
+        "category": "抗生素联用",
+        "last_updated": "2026-01-15",
+        "source": "国家医保目录"
+      }
+    }
+  ],
+  "metadata": {
+    "total_rules": 5,
+    "last_updated": "2026-04-13",
+    "maintained_by": "医保办"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "summary": {
+    "total_violations": 2,
+    "critical_count": 2,
+    "warning_count": 0,
+    "info_count": 0,
+    "estimated_reject_amount": 5250.0
+  },
+  "violations": [
+    {
+      "rule_id": "DRUG_INTER_001",
+      "rule_name": "头孢类+甲硝唑联用风险",
+      "rule_type": "drug_interaction",
+      "order_id": "ORD20260413003",
+      "patient_id": "P003",
+      "severity": "critical",
+      "message": "【抗生素联用违规】头孢类抗生素与甲硝唑联用存在相互作用风险，可能导致双硫仑样反应或中枢神经系统毒性增加。建议优先单用头孢类，或更换为其他抗厌氧菌药物。",
+      "suggestion": "方案一：停用甲硝唑，单用头孢类；方案二：头孢类联合奥硝唑或替硝唑（需监测）；方案三：更换为其他抗菌谱覆盖厌氧菌的抗生素。",
+      "estimated_reject_amount": 2625.0,
+      "related_items": [
+        "头孢",
+        "甲硝唑"
+      ],
+      "metadata": {
+        "source": "default_engine"
+      }
+    },
+    {
+      "rule_id": "DRUG_INTER_002",
+      "rule_name": "喹诺酮类+氨茶碱联用风险",
+      "rule_type": "drug_interaction",
+      "order_id": "ORD20260413004",
+      "patient_id": "P004",
+      "severity": "critical",
+      "message": "【抗生素联用违规】喹诺酮类抗生素与氨茶碱联用会抑制氨茶碱代谢，导致血药浓度升高，增加中毒风险。",
+      "suggestion": "方案一：停用氨茶碱，改用其他平喘药；方案二：如需联用，氨茶碱剂量需减半，并监测血药浓度。",
+      "estimated_reject_amount": 2625.0,
+      "related_items": [
+        "左氧氟沙星",
+        "氨茶碱"
+      ],
+      "metadata": {
+        "source": "default_engine"
+      }
+    }
+  ]
+}

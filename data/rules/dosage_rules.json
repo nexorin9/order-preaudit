@@ -1,0 +1,116 @@
+{
+  "name": "剂量限制规则集",
+  "version": "1.0.0",
+  "description": "医保药品剂量限制审核规则，检查药品单次剂量、日剂量、疗程总剂量是否超出医保限定",
+  "rules": [
+    {
+      "rule_id": "DOSAGE_001",
+      "type": "dosage_limit",
+      "name": "人参多糖注射液日剂量限制",
+      "condition": {
+        "drug": "人参多糖注射液",
+        "max_single_dose_mg": 30,
+        "max_daily_dose_mg": 60,
+        "max_duration_days": 14,
+        "unit": "mg"
+      },
+      "violation_msg": "【剂量超限违规】人参多糖注射液单次剂量不超过30mg，日剂量不超过60mg，疗程不超过14天。当前医嘱超出日剂量限制：{actual_daily_dose}mg。",
+      "suggestion": "方案一：降低单次剂量至30mg以内，总日剂量控制在60mg以内；方案二：更换为其他同类作用机制的中药注射剂。",
+      "severity": "critical",
+      "enabled": true,
+      "metadata": {
+        "category": "中药注射剂剂量",
+        "last_updated": "2026-02-10",
+        "source": "国家医保目录"
+      }
+    },
+    {
+      "rule_id": "DOSAGE_002",
+      "type": "dosage_limit",
+      "name": "胸腺肽日剂量限制",
+      "condition": {
+        "drug": "胸腺肽",
+        "max_single_dose_mg": 60,
+        "max_daily_dose_mg": 100,
+        "max_duration_days": 7,
+        "unit": "mg"
+      },
+      "violation_msg": "【剂量超限违规】胸腺肽日剂量不超过100mg，疗程不超过7天。当前医嘱超出剂量限制。",
+      "suggestion": "方案一：调整剂量至医保限定范围内；方案二：更换为口服剂型替代。",
+      "severity": "warning",
+      "enabled": true,
+      "metadata": {
+        "category": "免疫调节剂剂量",
+        "last_updated": "2026-02-10",
+        "source": "国家医保目录"
+      }
+    },
+    {
+      "rule_id": "DOSAGE_003",
+      "type": "dosage_limit",
+      "name": "康复类项目疗程限制",
+      "condition": {
+        "category": "康复治疗",
+        "max_total_times": 30,
+        "max_per_session_minutes": 60,
+        "unit": "次",
+        "remark": "物理治疗、作业治疗、言语治疗等康复项目每项每日不超过1次，疗程总次数不超过30次"
+      },
+      "violation_msg": "【康复项目超限违规】康复治疗项目疗程总次数不超过30次，单次不超过60分钟。当前申请超出疗程限制：{actual_times}次。",
+      "suggestion": "方案一：评估患者康复效果，如已达最大疗程建议停止或转家庭康复；方案二：提供继续康复的理由说明及科室主任审批。",
+      "severity": "warning",
+      "enabled": true,
+      "metadata": {
+        "category": "康复项目剂量",
+        "last_updated": "2026-02-10",
+        "source": "国家医保目录"
+      }
+    },
+    {
+      "rule_id": "DOSAGE_004",
+      "type": "dosage_limit",
+      "name": "静脉输液日次数限制",
+      "condition": {
+        "category": "静脉输液",
+        "max_daily_times": 1,
+        "max_daily_volume_ml": 2000,
+        "unit": "次",
+        "remark": "同一患者同一时间静脉输液不超过1组，日总量不超过2000ml（成人）"
+      },
+      "violation_msg": "【静脉输液超限违规】同一患者同一时间静脉输液不超过1组，日总量不超过2000ml。当前申请超出限制。",
+      "suggestion": "方案一：合并输液方案，减少输液组数；方案二：评估患者补液需求，如确需大量补液请备注说明。",
+      "severity": "warning",
+      "enabled": true,
+      "metadata": {
+        "category": "输液限制",
+        "last_updated": "2026-02-10",
+        "source": "国家医保目录"
+      }
+    },
+    {
+      "rule_id": "DOSAGE_005",
+      "type": "dosage_limit",
+      "name": "辅助用药日费用限制",
+      "condition": {
+        "category": "辅助用药",
+        "max_daily_cost_yuan": 150,
+        "unit": "元",
+        "remark": "辅助用药（中药注射剂、营养神经药等）日费用合计不超过150元"
+      },
+      "violation_msg": "【辅助用药超限违规】辅助用药日费用合计不超过150元。当前医嘱日费用合计约{actual_cost}元，超出限制。",
+      "suggestion": "方案一：精简辅助用药方案，保留必要的治疗性药物；方案二：替换部分辅助用药为口服剂型。",
+      "severity": "warning",
+      "enabled": true,
+      "metadata": {
+        "category": "辅助用药费用",
+        "last_updated": "2026-02-10",
+        "source": "国家医保目录"
+      }
+    }
+  ],
+  "metadata": {
+    "total_rules": 5,
+    "last_updated": "2026-04-13",
+    "maintained_by": "医保办"
+  }
+}

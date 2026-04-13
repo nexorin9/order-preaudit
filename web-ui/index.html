@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>医嘱预审拦截系统 - Web UI</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <h1>🏥 医嘱预审拦截系统</h1>
+            <p class="subtitle">实时医保规则预审 · 事前拦截拒付风险</p>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="audit">医嘱审核</button>
+            <button class="tab-btn" data-tab="rules">规则管理</button>
+            <button class="tab-btn" data-tab="stats">统计面板</button>
+        </div>
+
+        <div id="tab-audit" class="tab-panel active">
+            <div class="panel-grid">
+                <section class="panel order-input-panel">
+                    <h2>📋 录入医嘱</h2>
+                    <form id="orderForm" class="order-form">
+                        <div class="form-row">
+                            <label for="orderId">医嘱编号</label>
+                            <input type="text" id="orderId" name="order_id" placeholder="ORD-2024-001" required>
+                        </div>
+                        <div class="form-row">
+                            <label for="patientId">患者ID</label>
+                            <input type="text" id="patientId" name="patient_id" placeholder="P12345" required>
+                        </div>
+                        <div class="form-row">
+                            <label for="orderType">医嘱类型</label>
+                            <select id="orderType" name="order_type">
+                                <option value="outpatient_prescription">门诊处方</option>
+                                <option value="inpatient_order">住院医嘱</option>
+                                <option value="lab_order">检验申请</option>
+                                <option value="exam_order">检查申请</option>
+                            </select>
+                        </div>
+                        <div class="form-row">
+                            <label for="department">科室</label>
+                            <input type="text" id="department" name="department" placeholder="呼吸内科" required>
+                        </div>
+                        <div class="form-row">
+                            <label for="diagnosis">临床诊断</label>
+                            <input type="text" id="diagnosis" name="diagnosis" placeholder="肺炎" required>
+                        </div>
+                        <div class="form-row">
+                            <label for="visitType">就诊类型</label>
+                            <select id="visitType" name="visit_type">
+                                <option value="inpatient">住院</option>
+                                <option value="outpatient">门诊</option>
+                                <option value="emergency">急诊</option>
+                            </select>
+                        </div>
+                        <div class="form-row full-width">
+                            <label for="drugsOrItems">药品/项目（JSON数组）</label>
+                            <textarea id="drugsOrItems" name="drugs_or_items" rows="4" placeholder='[{"code":"C0001","name":"头孢曲松","dose":2.0,"unit":"g"},{"code":"M0001","name":"甲硝唑","dose":0.5,"unit":"g"}]'></textarea>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">提交审核</button>
+                            <button type="reset" class="btn btn-secondary">重置</button>
+                        </div>
+                    </form>
+                </section>
+
+                <section class="panel result-panel">
+                    <h2>📑 审核结果</h2>
+                    <div id="violationPanel" class="violation-list">
+                        <div class="empty-state">请录入医嘱并提交审核</div>
+                    </div>
+                </section>
+            </div>
+        </div>
+
+        <div id="tab-rules" class="tab-panel">
+            <section class="panel rules-panel">
+                <h2>📜 规则列表</h2>
+                <div class="filter-bar">
+                    <select id="ruleTypeFilter">
+                        <option value="">全部类型</option>
+                        <option value="drug_interaction">抗生素联用</option>
+                        <option value="test_mutual_exclusion">检验互斥</option>
+                        <option value="indication_check">适应症检查</option>
+                        <option value="dosage_limit">剂量限制</option>
+                    </select>
+                    <input type="text" id="ruleSearchInput" placeholder="搜索规则..." class="search-input">
+                </div>
+                <div id="ruleList" class="rule-list">
+                    <div class="empty-state">加载中...</div>
+                </div>
+            </section>
+        </div>
+
+        <div id="tab-stats" class="tab-panel">
+            <section class="panel stats-panel">
+                <h2>📊 审核统计</h2>
+                <div class="time-range-selector">
+                    <label for="timeRangeSelect">时间范围：</label>
+                    <select id="timeRangeSelect">
+                        <option value="7days">近7天</option>
+                        <option value="30days">近30天</option>
+                        <option value="custom">自定义</option>
+                    </select>
+                    <div id="customDateRange" class="custom-date-range" style="display: none;">
+                        <input type="date" id="customDateStart" placeholder="开始日期">
+                        <span>至</span>
+                        <input type="date" id="customDateEnd" placeholder="结束日期">
+                    </div>
+                </div>
+                <div class="stats-summary" id="statsSummary">
+                    <div class="stat-card">
+                        <div class="stat-value" id="stats-totalAudited">0</div>
+                        <div class="stat-label">总审核数</div>
+                    </div>
+                    <div class="stat-card critical">
+                        <div class="stat-value" id="stats-totalViolations">0</div>
+                        <div class="stat-label">违规总数</div>
+                    </div>
+                    <div class="stat-card warning">
+                        <div class="stat-value" id="stats-criticalCount">0</div>
+                        <div class="stat-label">严重</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="stats-warningCount">0</div>
+                        <div class="stat-label">警告</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="stats-infoCount">0</div>
+                        <div class="stat-label">提示</div>
+                    </div>
+                    <div class="stat-card reject">
+                        <div class="stat-value" id="stats-totalRejectAmount">¥0</div>
+                        <div class="stat-label">预计拒付</div>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <h3>违规类型分布</h3>
+                    <div id="stats-violationChart" class="simple-chart"></div>
+                </div>
+                <div class="chart-container">
+                    <h3>预计拒付趋势</h3>
+                    <div id="stats-trendChart" class="trend-chart"></div>
+                </div>
+                <div class="chart-container">
+                    <h3>科室违规分布（Top 5）</h3>
+                    <div id="stats-departmentChart" class="dept-chart"></div>
+                </div>
+                <div class="chart-container">
+                    <h3>规则类型分布</h3>
+                    <div id="stats-ruleTypeChart" class="rule-type-chart"></div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>医嘱预审拦截系统 v1.0.0 | 基于 Python 规则引擎</p>
+    </footer>
+
+    <script src="components/statsPanel.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

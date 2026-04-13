@@ -1,0 +1,107 @@
+{
+  "name": "检验项目互斥规则集",
+  "version": "1.0.0",
+  "description": "医保检验项目互斥审核规则，同一患者同时开立的互斥检验项目",
+  "rules": [
+    {
+      "rule_id": "TEST_MUTEX_001",
+      "type": "test_mutual_exclusion",
+      "name": "血糖与糖化血红蛋白互斥",
+      "condition": {
+        "tests": ["血糖", "糖化血红蛋白"],
+        "reason": "糖化血红蛋白反映近2-3月平均血糖，与即时血糖检测功能重叠（糖尿病筛查/监测时）",
+        "logic": "MUTEX"
+      },
+      "violation_msg": "【检验项目互斥违规】血糖与糖化血红蛋白（HbA1c）在糖尿病诊断/监测场景下存在功能重叠，同时开立可能被医保认定为重复检验。",
+      "suggestion": "方案一：根据临床需要选择其中一项（初诊患者可选血糖，已确诊长期监测可选糖化血红蛋白）；方案二：如确实需要同时监测即时血糖和长期血糖控制效果，请备注说明临床理由。",
+      "severity": "warning",
+      "enabled": true,
+      "metadata": {
+        "category": "检验互斥",
+        "last_updated": "2026-01-20",
+        "source": "国家医保目录"
+      }
+    },
+    {
+      "rule_id": "TEST_MUTEX_002",
+      "type": "test_mutual_exclusion",
+      "name": "肝功能组合与单项ALT/AST互斥",
+      "condition": {
+        "tests": ["肝功能组合", "ALT", "AST"],
+        "reason": "肝功能组合已包含ALT/AST，单开单项属重复检验",
+        "logic": "MUTEX"
+      },
+      "violation_msg": "【检验项目互斥违规】肝功能组合已包含ALT（谷丙转氨酶）和AST（谷草转氨酶），单独再开这两个项目属于重复检验。",
+      "suggestion": "方案一：停开ALT/AST单项，保留肝功能组合；方案二：如临床需要同时看ALT和AST，直接开肝功能组合即可。",
+      "severity": "info",
+      "enabled": true,
+      "metadata": {
+        "category": "检验互斥",
+        "last_updated": "2026-01-20",
+        "source": "国家医保目录"
+      }
+    },
+    {
+      "rule_id": "TEST_MUTEX_003",
+      "type": "test_mutual_exclusion",
+      "name": "肾功能组合与单项肌酐/尿素互斥",
+      "condition": {
+        "tests": ["肾功能组合", "肌酐", "尿素"],
+        "reason": "肾功能组合已包含肌酐和尿素，单开单项属重复检验",
+        "logic": "MUTEX"
+      },
+      "violation_msg": "【检验项目互斥违规】肾功能组合已包含肌酐和尿素，单独再开这两个项目属于重复检验。",
+      "suggestion": "方案一：停开肌酐/尿素单项，保留肾功能组合；方案二：直接开肾功能组合即可。",
+      "severity": "info",
+      "enabled": true,
+      "metadata": {
+        "category": "检验互斥",
+        "last_updated": "2026-01-20",
+        "source": "国家医保目录"
+      }
+    },
+    {
+      "rule_id": "TEST_MUTEX_004",
+      "type": "test_mutual_exclusion",
+      "name": "血脂组合与单项胆固醇/甘油三酯互斥",
+      "condition": {
+        "tests": ["血脂组合", "胆固醇", "甘油三酯"],
+        "reason": "血脂组合已包含总胆固醇和甘油三酯，单开单项属重复检验",
+        "logic": "MUTEX"
+      },
+      "violation_msg": "【检验项目互斥违规】血脂组合已包含总胆固醇和甘油三酯，单独再开这两个项目属于重复检验。",
+      "suggestion": "方案一：停开胆固醇/甘油三酯单项，保留血脂组合；方案二：直接开血脂组合。",
+      "severity": "info",
+      "enabled": true,
+      "metadata": {
+        "category": "检验互斥",
+        "last_updated": "2026-01-20",
+        "source": "国家医保目录"
+      }
+    },
+    {
+      "rule_id": "TEST_MUTEX_005",
+      "type": "test_mutual_exclusion",
+      "name": "术前免疫组合与乙肝/丙肝/梅毒/艾滋单项目互斥",
+      "condition": {
+        "tests": ["术前免疫组合", "乙肝表面抗原", "丙肝抗体", "梅毒螺旋体抗体", "艾滋抗体"],
+        "reason": "术前免疫组合已包含乙肝、丙肝、梅毒、艾滋筛查，单开单项目属重复检验",
+        "logic": "MUTEX"
+      },
+      "violation_msg": "【检验项目互斥违规】术前免疫组合已包含乙肝、丙肝、梅毒、艾滋四项筛查，单独再开其中的单项目属于重复检验。",
+      "suggestion": "方案一：停开单项目，保留术前免疫组合；方案二：如仅需特定单项检测，直接开相应单项即可。",
+      "severity": "warning",
+      "enabled": true,
+      "metadata": {
+        "category": "检验互斥",
+        "last_updated": "2026-01-20",
+        "source": "国家医保目录"
+      }
+    }
+  ],
+  "metadata": {
+    "total_rules": 5,
+    "last_updated": "2026-04-13",
+    "maintained_by": "检验科"
+  }
+}

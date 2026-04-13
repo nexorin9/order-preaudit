@@ -1,0 +1,70 @@
+{
+  "name": "跨科室开药权限规则集",
+  "version": "1.0.0",
+  "description": "医保跨科室开药权限审核规则，检查特殊药品是否在对应科室开立",
+  "rules": [
+    {
+      "rule_id": "DEPT_001",
+      "type": "cross_department_limit",
+      "name": "肿瘤科药品跨科开立限制",
+      "condition": {
+        "drug_category": "抗肿瘤药物",
+        "allowed_departments": ["肿瘤科", "血液科", "肿瘤内科", "肿瘤外科"],
+        "description": "抗肿瘤药物应在肿瘤科、血液科等专科开立，其他科室开立需提供会诊记录"
+      },
+      "violation_msg": "【跨科开药违规】抗肿瘤药物在非肿瘤专科科室（{department}）开立，缺少会诊记录或专科医师签名。",
+      "suggestion": "方案一：请肿瘤科会诊后，由肿瘤科医师开立；方案二：提供患者已在肿瘤科就诊的病历记录。",
+      "severity": "warning",
+      "enabled": true,
+      "metadata": {
+        "category": "跨科权限",
+        "last_updated": "2026-04-01",
+        "source": "国家医保目录"
+      }
+    },
+    {
+      "rule_id": "DEPT_002",
+      "type": "cross_department_limit",
+      "name": "精神科药品跨科开立限制",
+      "condition": {
+        "drug_category": "精神类药品",
+        "allowed_departments": ["精神科", "心理科", "神经内科"],
+        "description": "精神类药品（抗精神病药、抗抑郁药等）应在精神科开立"
+      },
+      "violation_msg": "【跨科开药违规】精神类药品在非精神科科室（{department}）开立，缺少精神科医师会诊记录。",
+      "suggestion": "方案一：请精神科会诊后开立；方案二：提供患者已在精神科就诊的证明材料。",
+      "severity": "warning",
+      "enabled": true,
+      "metadata": {
+        "category": "跨科权限",
+        "last_updated": "2026-04-01",
+        "source": "国家医保目录"
+      }
+    },
+    {
+      "rule_id": "DEPT_003",
+      "type": "cross_department_limit",
+      "name": "麻醉药品跨科开立限制",
+      "condition": {
+        "drug_category": "麻醉药品",
+        "requires_special_license": true,
+        "allowed_departments": ["麻醉科", "疼痛科", "肿瘤科", "急诊科"],
+        "description": "麻醉药品需使用麻醉药品处方权开具，其他科室需提供会诊证明"
+      },
+      "violation_msg": "【麻醉药品权限违规】麻醉药品在非授权科室（{department}）开立，开具医师无麻醉药品处方权。",
+      "suggestion": "方案一：请麻醉科或疼痛科会诊后开立；方案二：提供麻醉药品使用授权证明。",
+      "severity": "critical",
+      "enabled": true,
+      "metadata": {
+        "category": "跨科权限",
+        "last_updated": "2026-04-01",
+        "source": "国家医保目录"
+      }
+    }
+  ],
+  "metadata": {
+    "total_rules": 3,
+    "last_updated": "2026-04-13",
+    "maintained_by": "医务处"
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "name": "年龄用药限制规则集",
+  "version": "1.0.0",
+  "description": "医保年龄相关用药审核规则，检查药品是否用于适宜年龄人群",
+  "rules": [
+    {
+      "rule_id": "AGE_001",
+      "type": "age_restriction",
+      "name": "喹诺酮类抗生素18岁以下禁用",
+      "condition": {
+        "drug_category": "喹诺酮类",
+        "min_age_years": 18,
+        "description": "喹诺酮类抗生素（氧氟沙星、左氧氟沙星、环丙沙星等）禁用于18岁以下未成年人"
+      },
+      "violation_msg": "【年龄用药违规】患者{patient_id}年龄{age}岁，喹诺酮类抗生素禁用于18岁以下人群，可能影响软骨发育。",
+      "suggestion": "方案一：更换为β-内酰胺类抗生素（如阿莫西林、头孢类）；方案二：如确需使用，需提供家长知情同意。",
+      "severity": "critical",
+      "enabled": true,
+      "metadata": {
+        "category": "年龄限制",
+        "last_updated": "2026-03-10",
+        "source": "国家医保目录"
+      }
+    },
+    {
+      "rule_id": "AGE_002",
+      "type": "age_restriction",
+      "name": "四环素类8岁以下禁用",
+      "condition": {
+        "drug_category": "四环素类",
+        "min_age_years": 8,
+        "description": "四环素类抗生素禁用于8岁以下儿童，可导致牙齿着色和牙釉质发育不良"
+      },
+      "violation_msg": "【年龄用药违规】患者{patient_id}年龄{age}岁，四环素类抗生素禁用于8岁以下儿童，可导致牙齿永久性黄染。",
+      "suggestion": "方案一：更换为大环内酯类抗生素（如阿奇霉素）；方案二：更换为β-内酰胺类抗生素。",
+      "severity": "critical",
+      "enabled": true,
+      "metadata": {
+        "category": "年龄限制",
+        "last_updated": "2026-03-10",
+        "source": "国家医保目录"
+      }
+    },
+    {
+      "rule_id": "AGE_003",
+      "type": "age_restriction",
+      "name": "镇静安眠药60岁以上需调整剂量",
+      "condition": {
+        "drug_category": "苯二氮卓类",
+        "min_age_years": 60,
+        "requires_dose_adjustment": true,
+        "description": "60岁以上患者使用苯二氮卓类镇静安眠药需调整剂量"
+      },
+      "violation_msg": "【老年用药调整违规】患者{patient_id}年龄{age}岁，使用苯二氮卓类药物需调整剂量，建议使用半衰期短的药物。",
+      "suggestion": "方案一：更换为短效苯二氮卓类药物（如咪达唑仑）；方案二：降低起始剂量，密切观察疗效和不良反应。",
+      "severity": "warning",
+      "enabled": true,
+      "metadata": {
+        "category": "老年用药",
+        "last_updated": "2026-03-10",
+        "source": "国家医保目录"
+      }
+    }
+  ],
+  "metadata": {
+    "total_rules": 3,
+    "last_updated": "2026-04-13",
+    "maintained_by": "医务处"
+  }
+}

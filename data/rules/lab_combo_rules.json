@@ -1,0 +1,75 @@
+{
+  "name": "检验项目组合限制规则集",
+  "version": "1.0.0",
+  "description": "医保检验项目组合审核规则，限制同时开立功能重叠的检验项目",
+  "rules": [
+    {
+      "rule_id": "LAB_COMBO_001",
+      "type": "test_combination_limit",
+      "name": "肝功能组合与单项重叠限制",
+      "condition": {
+        "conflict_tests": [
+          ["肝功能全套", "谷丙转氨酶", "谷草转氨酶", "总胆红素"],
+          ["肝功能全套", "谷氨酰转肽酶", "碱性磷酸酶", "白蛋白"]
+        ],
+        "rule": "开立肝功能全套后，不应再单独开立同组内的单项指标"
+      },
+      "violation_msg": "【检验项目重叠违规】肝功能全套已包含{单项指标}，不应重复开立单项。",
+      "suggestion": "方案一：取消单独开立的单项检验，肝功能全套已覆盖；方案二：如需单独复查某指标，提供复查原因说明。",
+      "severity": "info",
+      "enabled": true,
+      "metadata": {
+        "category": "检验组合",
+        "last_updated": "2026-03-20",
+        "source": "国家医保目录"
+      }
+    },
+    {
+      "rule_id": "LAB_COMBO_002",
+      "type": "test_combination_limit",
+      "name": "血脂组合与单项重叠限制",
+      "condition": {
+        "conflict_tests": [
+          ["血脂全套", "总胆固醇", "甘油三酯", "高密度脂蛋白", "低密度脂蛋白"],
+          ["血脂全套", "载脂蛋白A", "载脂蛋白B", "脂蛋白a"]
+        ],
+        "rule": "开立血脂全套后，不应再单独开立同组内的单项指标"
+      },
+      "violation_msg": "【检验项目重叠违规】血脂全套已包含{单项指标}，不应重复开立单项。",
+      "suggestion": "方案一：取消单独开立的单项检验，血脂全套已覆盖；方案二：如有特殊需求，提供复查原因说明。",
+      "severity": "info",
+      "enabled": true,
+      "metadata": {
+        "category": "检验组合",
+        "last_updated": "2026-03-20",
+        "source": "国家医保目录"
+      }
+    },
+    {
+      "rule_id": "LAB_COMBO_003",
+      "type": "test_combination_limit",
+      "name": "肾功能组合与单项重叠限制",
+      "condition": {
+        "conflict_tests": [
+          ["肾功能全套", "尿素氮", "肌酐", "尿酸"],
+          ["肾功能全套", "尿微量白蛋白", "尿蛋白定量"]
+        ],
+        "rule": "开立肾功能全套后，不应再单独开立同组内的单项指标"
+      },
+      "violation_msg": "【检验项目重叠违规】肾功能全套已包含{单项指标}，不应重复开立单项。",
+      "suggestion": "方案一：取消单独开立的单项检验，肾功能全套已覆盖；方案二：如有特殊需求，提供复查原因说明。",
+      "severity": "info",
+      "enabled": true,
+      "metadata": {
+        "category": "检验组合",
+        "last_updated": "2026-03-20",
+        "source": "国家医保目录"
+      }
+    }
+  ],
+  "metadata": {
+    "total_rules": 3,
+    "last_updated": "2026-04-13",
+    "maintained_by": "检验科"
+  }
+}

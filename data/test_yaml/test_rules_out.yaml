@@ -1,0 +1,17 @@
+name: 测试规则集
+version: 1.0.0
+description: 测试用规则集
+rules:
+- rule_id: test001
+  type: drug_interaction
+  name: 抗生素联用测试
+  condition:
+    drugs:
+    - 头孢
+    - 甲硝唑
+  violation_msg: 抗生素联用风险
+  suggestion: 请调整用药方案
+  severity: warning
+  enabled: true
+  metadata: {}
+metadata: {}

@@ -1,0 +1,69 @@
+{
+  "name": "妊娠期用药禁忌规则集",
+  "version": "1.0.0",
+  "description": "医保妊娠期用药审核规则，检查药品是否用于妊娠期适宜人群",
+  "rules": [
+    {
+      "rule_id": "PREGNANCY_001",
+      "type": "pregnancy_contraindication",
+      "name": "维A酸类药物妊娠期禁用",
+      "condition": {
+        "drug_category": "维A酸类",
+        "contraindicated_in_pregnancy": true,
+        "description": "维A酸类药物（异维A酸、阿维A酸等）妊娠期禁用，有强烈致畸作用"
+      },
+      "violation_msg": "【妊娠期用药禁忌】患者{patient_id}处于妊娠状态，开立维A酸类药物有强烈致畸风险，医保不予报销。",
+      "suggestion": "方案一：立即停用维A酸类药物；方案二：改用外用水杨酸类药物治疗痤疮；方案三：产后恢复用药需重新评估。",
+      "severity": "critical",
+      "enabled": true,
+      "metadata": {
+        "category": "妊娠禁忌",
+        "last_updated": "2026-03-15",
+        "source": "国家医保目录"
+      }
+    },
+    {
+      "rule_id": "PREGNANCY_002",
+      "type": "pregnancy_contraindication",
+      "name": "沙利度胺妊娠期禁用",
+      "condition": {
+        "drug": "沙利度胺",
+        "contraindicated_in_pregnancy": true,
+        "description": "沙利度胺（反应停）有强烈致畸作用，妊娠期禁用，医保严格限制使用"
+      },
+      "violation_msg": "【妊娠期用药禁忌】沙利度胺有强烈致畸作用，妊娠期妇女禁用。医保不予报销。",
+      "suggestion": "方案一：立即停药；方案二：进行妊娠咨询和产前检查；方案三：如确需使用（麻风病），需严格审批。",
+      "severity": "critical",
+      "enabled": true,
+      "metadata": {
+        "category": "妊娠禁忌",
+        "last_updated": "2026-03-15",
+        "source": "国家医保目录"
+      }
+    },
+    {
+      "rule_id": "PREGNANCY_003",
+      "type": "pregnancy_contraindication",
+      "name": "中药活血化瘀类妊娠期慎用",
+      "condition": {
+        "drug_category": "活血化瘀类中药",
+        "requires_caution_in_pregnancy": true,
+        "description": "红花、桃仁、川芎等活血化瘀类中药妊娠期慎用或禁用"
+      },
+      "violation_msg": "【妊娠期用药警示】患者{patient_id}处于妊娠状态，开立活血化瘀类中药可能增加流产风险。",
+      "suggestion": "方案一：停用活血化瘀类中药；方案二：改用黄体酮等保胎治疗；方案三：如有原发疾病需继续治疗，请专科会诊。",
+      "severity": "warning",
+      "enabled": true,
+      "metadata": {
+        "category": "妊娠慎用",
+        "last_updated": "2026-03-15",
+        "source": "国家医保目录"
+      }
+    }
+  ],
+  "metadata": {
+    "total_rules": 3,
+    "last_updated": "2026-04-13",
+    "maintained_by": "医务处"
+  }
+}
